@@ -1,0 +1,41 @@
+# two ways to run the console in Docker (Linux, NVIDIA card):
+#
+#   docker compose run --rm console     normal: has the network, so the model menu can DL
+#   docker compose run --rm sealed      no net at all, for picking a mdl apart
+#
+# both share one volume (nmc-data), so a mdl DLed w/ "console" is there for "sealed".
+# 1st allow containers to draw on your screen:   xhost +local:
+
+x-console: &console
+  build: .
+  image: neuron-mixing-console
+  environment:
+    - DISPLAY=${DISPLAY:-:0}
+  volumes:
+    - /tmp/.X11-unix:/tmp/.X11-unix:ro      # the screen
+    - nmc-data:/data                        # models, and the desk's saved settings
+  deploy:
+    resources:
+      reservations:
+        devices:
+          - driver: nvidia                  # needs the NVIDIA Container Toolkit on the host
+            count: all
+            capabilities: [gpu]
+  security_opt:
+    - no-new-privileges:true
+  cap_drop:
+    - ALL
+
+services:
+  console:
+    <<: *console
+
+  sealed:
+    <<: *console
+    network_mode: "none"                    # the container has no network card at all
+    read_only: true                         # and can write nowhere but its own volume and /tmp
+    tmpfs:
+      - /tmp
+
+volumes:
+  nmc-data:

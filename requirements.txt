@@ -1,0 +1,8 @@
+# PyTorch is installed separately by setup.bat / setup.sh so it gets the CUDA build
+PySide6>=6.8
+numpy>=2.0
+transformers>=4.51
+huggingface_hub
+safetensors
+# lets the net watch see sockets opened outside Python (see nmc/netwatch.py)
+psutil

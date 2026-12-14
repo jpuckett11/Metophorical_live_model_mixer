@@ -1,0 +1,9 @@
+# only the console itself goes into the image (the same idea as .gitignore).
+*
+!nmc/
+!requirements.txt
+!LICENSE.md
+!NOTICE.md
+!README.md
+**/__pycache__/
+**/*.pyc

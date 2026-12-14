@@ -1,0 +1,26 @@
+#share only the console itself. Everything else in this fldr stays out of git:
+# the Python environment (.venv), & any unrelated files that happen to live here
+/*
+!/.gitignore
+!/nmc/
+!/tools/
+!/samples/
+!/README.md
+!/NOTICE.md
+!/LICENSE.md
+!/SCOPE.md
+!/requirements.txt
+!/run.bat
+!/run.sh
+!/setup.bat
+!/setup.sh
+!/Dockerfile
+!/docker-compose.yml
+!/.dockerignore
+!/start_console.py
+!/modv.01.sln
+!/modv.01.pyproj
+
+#python's own leftovers
+__pycache__/
+*.pyc
