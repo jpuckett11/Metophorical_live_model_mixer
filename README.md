@@ -497,7 +497,8 @@ Checks:
     python tools/bake_test.py        writes the desk into a model, reads it back, undoes it (needs 20 GB free)
 
 ## Ownership
-
+Disclosure AI was used for commenting and grammatical errors, English Is my first language however 
+as a child continued high velocity impacts to my head have taken a toll.
 Copyright © 2026 Obsidian Watch Group.
 
 The software is free for anyone to use, change and share under the MIT licence
